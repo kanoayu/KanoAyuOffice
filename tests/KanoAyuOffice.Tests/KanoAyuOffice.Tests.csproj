@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\KanoAyuOffice.Core\KanoAyuOffice.Core.csproj" />
+    <ProjectReference Include="..\..\src\KanoAyuOffice.UI\KanoAyuOffice.UI.csproj" />
+    <ProjectReference Include="..\..\src\KanoAyuOffice.App\KanoAyuOffice.App.csproj" />
+    <ProjectReference Include="..\..\src\KanoAyuOffice.Writer\KanoAyuOffice.Writer.csproj" />
+    <ProjectReference Include="..\..\src\KanoAyuOffice.Calc\KanoAyuOffice.Calc.csproj" />
+    <ProjectReference Include="..\..\src\KanoAyuOffice.Slide\KanoAyuOffice.Slide.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

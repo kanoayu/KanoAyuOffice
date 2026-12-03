@@ -1,0 +1,187 @@
+﻿<Window x:Class="KanoAyuOffice.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KanoAyuOffice Suite v6.2" Width="1160" Height="640"
+        MinWidth="740" MinHeight="460" ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True"
+        Drop="OnWindowDrop"
+        PreviewKeyDown="OnWindowPreviewKeyDown"
+        Closing="OnWindowClosing"
+        Background="#F3F3F3">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- WPS Office 2 Style Top All-in-One Tab Bar -->
+        <Border Grid.Row="0" Background="#1E293B" Padding="10,4,10,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Brand Pill + Fixed Home Tab -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                    <TextBlock Text="KanoAyuOffice" FontWeight="Bold" FontSize="13.5" Foreground="White" VerticalAlignment="Center" Margin="4,0,12,2"/>
+                    <Button x:Name="HomeTabBtn"
+                            Click="OnHomeTabClick"
+                            Padding="14,6"
+                            Margin="0,0,4,0"
+                            Background="#F3F3F3"
+                            Foreground="#1E293B"
+                            FontWeight="SemiBold"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Content="ホーム"/>
+                </StackPanel>
+
+                <!-- Open Document Tabs -->
+                <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="DocTabsPanel" Orientation="Horizontal" VerticalAlignment="Bottom"/>
+                </ScrollViewer>
+
+                <!-- New Tab (+) Button with Popup Menu -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,2">
+                    <Button x:Name="NewTabPlusBtn"
+                            Content="+"
+                            Width="28"
+                            Height="28"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Background="#334155"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            ToolTip="新しいタブを開く"
+                            Click="OnPlusMenuClick">
+                        <Button.ContextMenu>
+                            <ContextMenu x:Name="NewTabMenu">
+                                <MenuItem Header="新規 Word 文書" Click="OnNewWordMenu"/>
+                                <MenuItem Header="新規 Excel ブック" Click="OnNewExcelMenu"/>
+                                <MenuItem Header="新規 PowerPoint スライド" Click="OnNewSlideMenu"/>
+                                <Separator/>
+                                <MenuItem Header="ファイルを開く..." Click="OnOpenAnyFileMenu"/>
+                                <MenuItem Header="🔗 ファイル関連付け設定..." Click="OnFileAssocMenu"/>
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Active Workspace Content / Home Dashboard -->
+        <Grid Grid.Row="1" x:Name="ContentHostGrid">
+            <ScrollViewer x:Name="HomeDashboardView" VerticalScrollBarVisibility="Auto" Background="#F8FAFC">
+                <StackPanel MaxWidth="1120" Margin="36,28">
+                    <!-- Hero Banner -->
+                    <Border CornerRadius="12" Padding="28,22" Margin="0,0,0,24">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#1E293B" Offset="0"/>
+                                <GradientStop Color="#0F172A" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="KanoAyuOffice v6.2" FontSize="28" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="WPS Office 2 互換 All-in-One スイート — OOXML / 旧Office / 一太郎 / Lotus / Excel 2024関数 / VBA / アドイン / 縦書き・原稿用紙 / 暗号化 / 履歴管理"
+                                           FontSize="13" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="🔗 ファイル関連付け" Click="OnFileAssocMenu" Padding="14,10" Margin="0,0,8,0" Background="#334155" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
+                                <Button Content="ファイルを開く..." Click="OnOpenAnyFileMenu" Padding="18,10" Background="#3B82F6" Foreground="White" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- App Creation Cards -->
+                    <TextBlock Text="新規作成" FontSize="16" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,12"/>
+                    <UniformGrid Columns="3" Margin="0,0,0,26">
+                        <Border Background="White" CornerRadius="10" Margin="0,0,10,0" Padding="20" BorderBrush="#E2E8F0" BorderThickness="1" Cursor="Hand" MouseLeftButtonUp="OnWordCardMouseUp">
+                            <StackPanel>
+                                <Border Background="#185ABD" CornerRadius="8" Width="46" Height="46" HorizontalAlignment="Left" Margin="0,0,0,12">
+                                    <TextBlock Text="W" Foreground="White" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="KanoAyu Word" FontSize="17" FontWeight="Bold" Foreground="#1E293B"/>
+                                <TextBlock Text="文書作成・レイアウト編集" FontSize="12" Foreground="#64748B" Margin="0,4,0,8"/>
+                                <TextBlock Text=".docx / .docm / .dotx / .doc / .rtf / 一太郎 (.jtd/.jfw)" FontSize="11" Foreground="#475569" TextWrapping="Wrap" Height="34"/>
+                                <Button Content="新しい文書を作成" Click="OnNewWordMenu" Margin="0,12,0,0" Padding="0,8" Background="#185ABD" Foreground="White" FontWeight="SemiBold" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="White" CornerRadius="10" Margin="5,0,5,0" Padding="20" BorderBrush="#E2E8F0" BorderThickness="1" Cursor="Hand" MouseLeftButtonUp="OnExcelCardMouseUp">
+                            <StackPanel>
+                                <Border Background="#107C41" CornerRadius="8" Width="46" Height="46" HorizontalAlignment="Left" Margin="0,0,0,12">
+                                    <TextBlock Text="X" Foreground="White" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="KanoAyu Excel" FontSize="17" FontWeight="Bold" Foreground="#1E293B"/>
+                                <TextBlock Text="250+関数・動的配列スピル・VBA" FontSize="12" Foreground="#64748B" Margin="0,4,0,8"/>
+                                <TextBlock Text=".xlsx / .xlsm / .xltx / .xls / Lotus 1-2-3 (.wk1/.wk3/.123) / .csv" FontSize="11" Foreground="#475569" TextWrapping="Wrap" Height="34"/>
+                                <Button Content="新しいブックを作成" Click="OnNewExcelMenu" Margin="0,12,0,0" Padding="0,8" Background="#107C41" Foreground="White" FontWeight="SemiBold" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="White" CornerRadius="10" Margin="10,0,0,0" Padding="20" BorderBrush="#E2E8F0" BorderThickness="1" Cursor="Hand" MouseLeftButtonUp="OnSlideCardMouseUp">
+                            <StackPanel>
+                                <Border Background="#C43E1C" CornerRadius="8" Width="46" Height="46" HorizontalAlignment="Left" Margin="0,0,0,12">
+                                    <TextBlock Text="P" Foreground="White" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="KanoAyu PowerPoint" FontSize="17" FontWeight="Bold" Foreground="#1E293B"/>
+                                <TextBlock Text="スライド作成・テーマ・発表" FontSize="12" Foreground="#64748B" Margin="0,4,0,8"/>
+                                <TextBlock Text=".pptx / .pptm / .potx / .ppt (ライブサムネイル・15種図形・アニメ)" FontSize="11" Foreground="#475569" TextWrapping="Wrap" Height="34"/>
+                                <Button Content="新しいスライドを作成" Click="OnNewSlideMenu" Margin="0,12,0,0" Padding="0,8" Background="#C43E1C" Foreground="White" FontWeight="SemiBold" BorderThickness="0"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Recent Files with Search -->
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="240"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="最近使用したファイル (ドラッグ＆ドロップでも開けます)" FontSize="16" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+                        <TextBox x:Name="RecentSearchBox" Grid.Column="1" Height="28" Padding="8,4" TextChanged="OnRecentSearchChanged" ToolTip="ファイル名で検索"/>
+                        <Button Grid.Column="2" Content="履歴をすべて消去" Click="OnClearAllRecentClick" Margin="10,0,0,0" Padding="12,5" Background="#FEF2F2" Foreground="#DC2626" BorderBrush="#FCA5A5" BorderThickness="1" Cursor="Hand" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <ItemsControl x:Name="RecentFilesControl">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="0,0,0,8" Padding="14,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" FontSize="13.5" Foreground="#1E293B"/>
+                                            <TextBlock Text="{Binding FilePath}" FontSize="11.5" Foreground="#64748B"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Content="タブで開く" Click="OnOpenRecentItem" Tag="{Binding FilePath}" Padding="14,6" Background="#F1F5F9" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand"/>
+                                            <Button Content="削除" Click="OnRemoveRecentItem" Tag="{Binding FilePath}" Margin="8,0,0,0" Padding="10,6" Background="#FEF2F2" Foreground="#DC2626" BorderBrush="#FCA5A5" BorderThickness="1" Cursor="Hand" ToolTip="この履歴を削除"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Container for active document workspace tab -->
+            <ContentPresenter x:Name="ActiveWorkspacePresenter" Visibility="Collapsed"/>
+        </Grid>
+    </Grid>
+</Window>

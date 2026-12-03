@@ -1,0 +1,13 @@
+<Window x:Class="KanoAyuOffice.Calc.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ws="clr-namespace:KanoAyuOffice.UI.Workspaces;assembly=KanoAyuOffice.UI"
+        Title="KanoAyu Excel v6.2" Width="1140" Height="640"
+        MinWidth="720" MinHeight="460" ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True"
+        Drop="OnWindowDrop"
+        Closing="OnWindowClosing"
+        Background="#F3F3F3">
+    <ws:ExcelWorkspaceControl x:Name="Workspace"/>
+</Window>

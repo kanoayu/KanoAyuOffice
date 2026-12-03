@@ -1,0 +1,56 @@
+<UserControl x:Class="KanoAyuOffice.UI.Controls.OfficeAddinHostPane"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             Background="#F8FAFC"
+             Width="340">
+    <Border BorderBrush="#E2E8F0" BorderThickness="1,0,0,0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Add-in Host Header -->
+            <Border Grid.Row="0" Background="#1E293B" Padding="12,9">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="AddinTitleText" Text="Office アドイン" FontSize="13" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="AddinSubText" Text="Office.js 互換ホスト" FontSize="10.5" Foreground="#CBD5E1" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="↻" Width="24" Height="24" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14" Cursor="Hand" ToolTip="再読み込み" Click="OnReloadClick"/>
+                    <Button Grid.Column="2" Content="×" Width="24" Height="24" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="15" Cursor="Hand" ToolTip="閉じる" Click="OnCloseClick"/>
+                </Grid>
+            </Border>
+
+            <!-- Command / Status Strip -->
+            <Border Grid.Row="1" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="8,5">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="HostStatusText" Text="待機中" FontSize="11" Foreground="#475569" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Button x:Name="RunActionBtn" Grid.Column="1" Content="コマンド実行" Visibility="Collapsed" Click="OnRunActionClick" Padding="8,3" FontSize="11" Background="#185ABD" Foreground="White" BorderThickness="0" Cursor="Hand"/>
+                </Grid>
+            </Border>
+
+            <!-- WebView2 Host -->
+            <Grid Grid.Row="2">
+                <wv2:WebView2 x:Name="AddinWebView"/>
+                <TextBlock x:Name="FallbackText"
+                           Visibility="Collapsed"
+                           Margin="18"
+                           TextWrapping="Wrap"
+                           Foreground="#475569"
+                           FontSize="12"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

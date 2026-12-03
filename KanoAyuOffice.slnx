@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KanoAyuOffice.App/KanoAyuOffice.App.csproj" />
+    <Project Path="src/KanoAyuOffice.Calc/KanoAyuOffice.Calc.csproj" />
+    <Project Path="src/KanoAyuOffice.Core/KanoAyuOffice.Core.csproj" />
+    <Project Path="src/KanoAyuOffice.Slide/KanoAyuOffice.Slide.csproj" />
+    <Project Path="src/KanoAyuOffice.UI/KanoAyuOffice.UI.csproj" />
+    <Project Path="src/KanoAyuOffice.Writer/KanoAyuOffice.Writer.csproj" />
+  </Folder>
+</Solution>

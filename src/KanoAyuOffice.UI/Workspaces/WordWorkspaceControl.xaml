@@ -1,0 +1,410 @@
+<UserControl x:Class="KanoAyuOffice.UI.Workspaces.WordWorkspaceControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:KanoAyuOffice.UI.Controls"
+             Background="#F3F3F3">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="RibbonAccentBrush" Color="#185ABD"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="26"/>
+        </Grid.RowDefinitions>
+
+        <!-- Office 2024 Fluent Ribbon -->
+        <Grid Grid.Row="0" Background="#F3F3F3">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="ファイル"
+                            Click="OnOpenBackstageClick"
+                            Background="#185ABD"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            Padding="16,6"
+                            Margin="6,3,4,0"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            VerticalAlignment="Top"/>
+
+                    <TabControl Grid.Column="1" Style="{StaticResource RibbonTabControlStyle}">
+                        <TabItem Header="ホーム" Style="{StaticResource RibbonTabItemStyle}">
+                            <Border Style="{StaticResource RibbonCardBorderStyle}">
+                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
+                                            <Button Content="新規" Click="OnNewClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="開く" Click="OnOpenClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="保存" Click="OnSaveClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="別名保存" Click="OnSaveAsClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="貼付" Click="OnPasteClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="貼り付け (Ctrl+V)"/>
+                                            <Button Content="切取" Click="OnCutClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="切り取り (Ctrl+X)"/>
+                                            <Button Content="コピー" Click="OnCopyClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="コピー (Ctrl+C)"/>
+                                            <Button Content="戻す" Click="OnUndoClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="元に戻す (Ctrl+Z)"/>
+                                            <Button Content="やり直し" Click="OnRedoClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="やり直し (Ctrl+Y)"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+
+                                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <ComboBox x:Name="FontFamilyCombo" Width="125" Style="{StaticResource RibbonComboBoxStyle}" SelectionChanged="OnFontFamilyChanged" Margin="0,0,4,0">
+                                                <ComboBoxItem Content="Yu Gothic UI"/>
+                                                <ComboBoxItem Content="Yu Mincho"/>
+                                                <ComboBoxItem Content="Meiryo"/>
+                                                <ComboBoxItem Content="MS Mincho"/>
+                                                <ComboBoxItem Content="MS Gothic"/>
+                                                <ComboBoxItem Content="Calibri"/>
+                                                <ComboBoxItem Content="Segoe UI"/>
+                                                <ComboBoxItem Content="Arial"/>
+                                            </ComboBox>
+                                            <ComboBox x:Name="FontSizeCombo" Width="54" Style="{StaticResource RibbonComboBoxStyle}" SelectionChanged="OnFontSizeChanged" Margin="0,0,3,0">
+                                                <ComboBoxItem Content="9"/>
+                                                <ComboBoxItem Content="10.5"/>
+                                                <ComboBoxItem Content="11"/>
+                                                <ComboBoxItem Content="12"/>
+                                                <ComboBoxItem Content="14"/>
+                                                <ComboBoxItem Content="16"/>
+                                                <ComboBoxItem Content="18"/>
+                                                <ComboBoxItem Content="20"/>
+                                                <ComboBoxItem Content="24"/>
+                                                <ComboBoxItem Content="28"/>
+                                                <ComboBoxItem Content="36"/>
+                                            </ComboBox>
+                                            <Button Content="A▲" Click="OnFontGrowClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="フォント拡大"/>
+                                            <Button Content="A▼" Click="OnFontShrinkClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="フォント縮小"/>
+                                            <Button Content="書式消去" Click="OnClearFormatClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="書式のクリア"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="B" FontWeight="Bold" Click="OnToggleBold" Style="{StaticResource RibbonButtonStyle}" Width="26"/>
+                                            <Button Content="I" FontStyle="Italic" Click="OnToggleItalic" Style="{StaticResource RibbonButtonStyle}" Width="26"/>
+                                            <Button Click="OnToggleUnderline" Style="{StaticResource RibbonButtonStyle}" Width="26">
+                                                <TextBlock Text="U" TextDecorations="Underline"/>
+                                            </Button>
+                                            <Button Click="OnToggleStrike" Style="{StaticResource RibbonButtonStyle}" Width="28">
+                                                <TextBlock Text="abc" TextDecorations="Strikethrough"/>
+                                            </Button>
+                                            <Button Content="X²" Click="OnToggleSuperscript" Style="{StaticResource RibbonButtonStyle}" ToolTip="上付き"/>
+                                            <Button Content="X₂" Click="OnToggleSubscript" Style="{StaticResource RibbonButtonStyle}" ToolTip="下付き"/>
+                                            <ui:ColorPickerButton x:Name="TextColorBtn" LabelText="A" SelectedColorHex="000000" ColorSelected="OnTextColorSelected"/>
+                                            <ui:ColorPickerButton x:Name="HighlightColorBtn" LabelText="蛍光" SelectedColorHex="FFFF00" ColorSelected="OnHighlightColorSelected"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+
+                                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                            <Button Content="左" Click="OnAlignLeft" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="中央" Click="OnAlignCenter" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="右" Click="OnAlignRight" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="両端" Click="OnAlignJustify" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="・箇条" Click="OnToggleBullet" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="1.番号" Click="OnToggleNumberList" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="←減" Click="OnIndentDecClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="インデントを減らす"/>
+                                            <Button Content="増→" Click="OnIndentIncClick" Style="{StaticResource RibbonButtonStyle}" ToolTip="インデントを増やす"/>
+                                            <ComboBox x:Name="LineSpacingCombo" Width="62" Style="{StaticResource RibbonComboBoxStyle}" SelectionChanged="OnLineSpacingChanged" ToolTip="行間">
+                                                <ComboBoxItem Content="1.0" Tag="1.0"/>
+                                                <ComboBoxItem Content="1.15" Tag="1.15" IsSelected="True"/>
+                                                <ComboBoxItem Content="1.5" Tag="1.5"/>
+                                                <ComboBoxItem Content="2.0" Tag="2.0"/>
+                                            </ComboBox>
+                                            <ui:ColorPickerButton x:Name="ParaShadingBtn" LabelText="網掛" SelectedColorHex="EFF6FF" ColorSelected="OnParaShadingSelected"/>
+                                            <Button Content="下線枠" Click="OnToggleParaBorder" Style="{StaticResource RibbonButtonStyle}" ToolTip="段落の下罫線"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="標準" Click="OnStyleNormal" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="見出し1" FontWeight="Bold" Foreground="#185ABD" Click="OnStyleH1" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="見出し2" FontWeight="SemiBold" Foreground="#185ABD" Click="OnStyleH2" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="見出し3" Foreground="#1E40AF" Click="OnStyleH3" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="表題" FontWeight="Bold" Click="OnStyleTitle" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="引用" FontStyle="Italic" Click="OnStyleQuote" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="検索/置換" Click="OnOpenFindReplace" Style="{StaticResource RibbonButtonStyle}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+
+                                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                        <Button Content="WordPressコピー" Click="OnWpQuickCopyClick" Style="{StaticResource RibbonAccentButtonStyle}" Margin="0,0,0,3" ToolTip="本文をWordPress Gutenberg用HTMLでコピー"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Content="WPパネル" Click="OnWpPaneToggleClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                            <Button Content="校正 (F7)" Click="OnProofreadToggleClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </TabItem>
+
+                        <TabItem Header="挿入" Style="{StaticResource RibbonTabItemStyle}">
+                            <Border Style="{StaticResource RibbonCardBorderStyle}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="表の挿入..." Click="OnInsertTableClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Button Content="画像..." Click="OnInsertImageClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Button Content="図形" Click="OnInsertShapeClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Button Content="テキストボックス" Click="OnInsertTextBoxClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Button Content="ワードアート..." Click="OnInsertWordArtClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="リンク (Ctrl+K)" Click="OnInsertHyperlinkClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Button Content="ヘッダー/フッター..." Click="OnHeaderFooterClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Button Content="日付と時刻" Click="OnInsertDateTimeClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Button x:Name="SymbolMenuBtn" Content="記号 (Ω) ▾" Click="OnOpenSymbolMenu" Style="{StaticResource RibbonButtonStyle}" Padding="10,6">
+                                        <Button.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="〒 (郵便マーク)" Tag="〒" Click="OnInsertSymbolItem"/>
+                                                <MenuItem Header="※ (米印)" Tag="※" Click="OnInsertSymbolItem"/>
+                                                <MenuItem Header="★ (星)" Tag="★" Click="OnInsertSymbolItem"/>
+                                                <MenuItem Header="✓ (チェック)" Tag="✓" Click="OnInsertSymbolItem"/>
+                                                <MenuItem Header="→ (右矢印)" Tag="→" Click="OnInsertSymbolItem"/>
+                                                <MenuItem Header="© (Copyright)" Tag="©" Click="OnInsertSymbolItem"/>
+                                                <MenuItem Header="® (Registered)" Tag="®" Click="OnInsertSymbolItem"/>
+                                                <MenuItem Header="± (プラスマイナス)" Tag="±" Click="OnInsertSymbolItem"/>
+                                                <MenuItem Header="① ② ③" Tag="①" Click="OnInsertSymbolItem"/>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                    <Button Content="水平線" Click="OnInsertHorizontalRule" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                    <Button Content="改ページ" Click="OnInsertPageBreakClick" Style="{StaticResource RibbonButtonStyle}" Padding="10,6"/>
+                                </StackPanel>
+                            </Border>
+                        </TabItem>
+
+                        <TabItem Header="デザイン" Style="{StaticResource RibbonTabItemStyle}">
+                            <Border Style="{StaticResource RibbonCardBorderStyle}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="標準ブルー配色" Tag="Blue" Click="OnApplyWordTheme" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="モダンモノクロ" Tag="Mono" Click="OnApplyWordTheme" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="和風茜色" Tag="JapaneseRed" Click="OnApplyWordTheme" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="エメラルド" Tag="Emerald" Click="OnApplyWordTheme" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button x:Name="WatermarkBtn" Content="透かし ▾" Click="OnOpenWatermarkMenu" Style="{StaticResource RibbonButtonStyle}">
+                                        <Button.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="透かしなし" Tag="" Click="OnSetWatermarkItem"/>
+                                                <MenuItem Header="社外秘" Tag="社外秘" Click="OnSetWatermarkItem"/>
+                                                <MenuItem Header="CONFIDENTIAL" Tag="CONFIDENTIAL" Click="OnSetWatermarkItem"/>
+                                                <MenuItem Header="DRAFT (下書き)" Tag="DRAFT" Click="OnSetWatermarkItem"/>
+                                                <MenuItem Header="SAMPLE (見本)" Tag="SAMPLE" Click="OnSetWatermarkItem"/>
+                                                <Separator/>
+                                                <MenuItem Header="カスタム透かし..." Tag="__CUSTOM__" Click="OnSetWatermarkItem"/>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                    <ui:ColorPickerButton x:Name="PageBgColorBtn" LabelText="ページ色" SelectedColorHex="FFFFFF" ColorSelected="OnPageBgColorSelected"/>
+                                    <ToggleButton x:Name="PageBorderToggle" Content="ページ罫線" Style="{StaticResource RibbonToggleStyle}" Click="OnTogglePageBorder"/>
+                                </StackPanel>
+                            </Border>
+                        </TabItem>
+
+                        <TabItem Header="レイアウト" Style="{StaticResource RibbonTabItemStyle}">
+                            <Border Style="{StaticResource RibbonCardBorderStyle}">
+                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ToggleButton x:Name="TextHorizontalBtn" Content="横書き" IsChecked="True" Style="{StaticResource RibbonToggleStyle}" Click="OnTextHorizontalClick"/>
+                                    <ToggleButton x:Name="TextVerticalBtn" Content="縦書き (日本語)" Style="{StaticResource RibbonToggleStyle}" Click="OnTextVerticalClick" FontWeight="SemiBold"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="標準用紙" Tag="None" Click="OnGridModeTagClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="方眼紙 (5mm)" Tag="Squared5mm" Click="OnGridModeTagClick" Style="{StaticResource RibbonButtonStyle}" Foreground="#0369A1" FontWeight="SemiBold"/>
+                                    <Button Content="方眼紙 (10mm)" Tag="Squared10mm" Click="OnGridModeTagClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="原稿用紙 (400字)" Tag="Genko20x20" Click="OnGridModeTagClick" Style="{StaticResource RibbonButtonStyle}" Foreground="#15803D" FontWeight="SemiBold"/>
+                                    <Button Content="原稿用紙 (200字)" Tag="Genko20x10" Click="OnGridModeTagClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="縦向き" Click="OnPortraitClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="横向き" Click="OnLandscapeClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <ComboBox x:Name="PaperSizeCombo" Width="76" Style="{StaticResource RibbonComboBoxStyle}" SelectionChanged="OnPaperSizeChanged" Margin="4,0">
+                                        <ComboBoxItem Content="A4" Tag="A4" IsSelected="True"/>
+                                        <ComboBoxItem Content="B5" Tag="B5"/>
+                                        <ComboBoxItem Content="A3" Tag="A3"/>
+                                        <ComboBoxItem Content="レター" Tag="Letter"/>
+                                    </ComboBox>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="余白:狭" Click="OnMarginsNarrowClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="余白:標準" Click="OnMarginsNormalClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="余白:広" Click="OnMarginsWideClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="1段" Tag="1" Click="OnColumnsTagClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="2段組" Tag="2" Click="OnColumnsTagClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="3段組" Tag="3" Click="OnColumnsTagClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="印刷..." Click="OnPrintClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </TabItem>
+
+                        <TabItem Header="校閲" Style="{StaticResource RibbonTabItemStyle}">
+                            <Border Style="{StaticResource RibbonCardBorderStyle}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="文章校正パネル (F7)" Click="OnProofreadToggleClick" Style="{StaticResource RibbonAccentButtonStyle}" Margin="0,0,6,0"/>
+                                    <Button Content="自動修正を一括適用" Click="OnProofreadFixAllClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="文字カウント詳細" Click="OnWordCountClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="🔒 パスワード保護..." Click="OnPasswordProtectClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Button Content="🕒 バージョン履歴..." Click="OnVersionHistoryClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="検索 / 置換 (Ctrl+F)" Click="OnOpenFindReplace" Style="{StaticResource RibbonButtonStyle}"/>
+                                </StackPanel>
+                            </Border>
+                        </TabItem>
+
+                        <TabItem Header="表示" Style="{StaticResource RibbonTabItemStyle}">
+                            <Border Style="{StaticResource RibbonCardBorderStyle}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ToggleButton x:Name="ViewPrintBtn" Content="印刷レイアウト" IsChecked="True" Style="{StaticResource RibbonToggleStyle}" Click="OnViewPrintLayoutClick"/>
+                                    <ToggleButton x:Name="ViewWebBtn" Content="Web レイアウト" Style="{StaticResource RibbonToggleStyle}" Click="OnViewWebLayoutClick"/>
+                                    <ToggleButton x:Name="ViewReadBtn" Content="閲覧モード" Style="{StaticResource RibbonToggleStyle}" Click="OnViewReadModeClick"/>
+                                    <ToggleButton x:Name="ViewDraftBtn" Content="下書き" Style="{StaticResource RibbonToggleStyle}" Click="OnViewDraftClick"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="方眼紙モード" Click="OnQuickSquaredModeClick" Style="{StaticResource RibbonButtonStyle}" Foreground="#0369A1" FontWeight="SemiBold"/>
+                                    <Button Content="原稿用紙モード (縦)" Click="OnQuickGenkoModeClick" Style="{StaticResource RibbonButtonStyle}" Foreground="#15803D" FontWeight="SemiBold"/>
+                                    <Button Content="標準用紙に戻す" Click="OnResetStandardPaperClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <ToggleButton x:Name="RulerToggle" Content="ルーラー" IsChecked="True" Style="{StaticResource RibbonToggleStyle}" Click="OnToggleRuler"/>
+                                    <ToggleButton x:Name="OutlineToggle" Content="見出しナビ" IsChecked="False" Style="{StaticResource RibbonToggleStyle}" Click="OnToggleOutline"/>
+                                    <Button Content="100%" Click="OnZoomResetClick" Style="{StaticResource RibbonButtonStyle}"/>
+                                </StackPanel>
+                            </Border>
+                        </TabItem>
+
+                        <TabItem Header="開発 (VBA)" Style="{StaticResource RibbonTabItemStyle}">
+                            <Border Style="{StaticResource RibbonCardBorderStyle}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Visual Basic エディタ" Click="OnOpenVbaIdeClick" Style="{StaticResource RibbonAccentButtonStyle}"/>
+                                    <Button Content="マクロ即実行" Click="OnRunFirstMacroClick" Style="{StaticResource RibbonButtonStyle}" Margin="8,0,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </TabItem>
+
+                        <TabItem Header="アドイン" Style="{StaticResource RibbonTabItemStyle}">
+                            <Border Style="{StaticResource RibbonCardBorderStyle}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="アドインの管理..." Click="OnAddinManagerClick" Style="{StaticResource RibbonAccentButtonStyle}" Margin="0,0,8,0"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <Button Content="WordPress用にコピー" Click="OnWpQuickCopyClick" Style="{StaticResource RibbonButtonStyle}" Margin="0,0,4,0"/>
+                                    <Button Content="WordPressパネル" Click="OnWpPaneToggleClick" Style="{StaticResource RibbonButtonStyle}" Margin="0,0,8,0"/>
+                                    <Border Style="{StaticResource RibbonVRuleStyle}"/>
+                                    <StackPanel x:Name="AddinButtonsPanel" Orientation="Horizontal" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </StackPanel>
+        </Grid>
+
+        <!-- Horizontal Ruler -->
+        <Border x:Name="RulerBar" Grid.Row="1" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Height="22">
+            <Canvas x:Name="RulerCanvas" HorizontalAlignment="Center" Width="794"/>
+        </Border>
+
+        <!-- Document Canvas Area + Optional Outline Pane + Right Add-in/WP Pane -->
+        <Grid Grid.Row="2" Background="#E9EAED">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="OutlinePane" Grid.Column="0" Width="220" Visibility="Collapsed" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border Background="#F9FAFB" Padding="10,7" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+                        <TextBlock Text="ナビゲーション (見出し)" FontWeight="SemiBold" FontSize="12"/>
+                    </Border>
+                    <ListBox x:Name="OutlineListBox" Grid.Row="1" BorderThickness="0" SelectionChanged="OnOutlineSelected"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <ScrollViewer x:Name="DocScrollViewer" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Background="#E9EAED">
+                    <StackPanel x:Name="PagesHost" Orientation="Vertical" HorizontalAlignment="Center" Margin="24">
+                        <StackPanel.LayoutTransform>
+                            <ScaleTransform x:Name="ZoomTransform" ScaleX="1" ScaleY="1"/>
+                        </StackPanel.LayoutTransform>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Hidden IME capture box synced near active edit area -->
+                <TextBox x:Name="ImeInputBox"
+                         Width="2"
+                         Height="2"
+                         Opacity="0.01"
+                         HorizontalAlignment="Left"
+                         VerticalAlignment="Top"
+                         Margin="40,40,0,0"
+                         PreviewTextInput="OnImePreviewTextInput"
+                         PreviewKeyDown="OnImePreviewKeyDown"/>
+            </Grid>
+
+            <Grid Grid.Column="2">
+                <ui:WordPressCopyPane x:Name="WordPressPane"
+                                      Visibility="Collapsed"
+                                      CloseRequested="OnCloseRightPane"/>
+                <ui:ProofreadPane x:Name="ProofreadPane"
+                                  Visibility="Collapsed"
+                                  CloseRequested="OnCloseRightPane"/>
+                <ui:OfficeAddinHostPane x:Name="AddinHostPane"
+                                        Visibility="Collapsed"
+                                        CloseRequested="OnCloseRightPane"/>
+            </Grid>
+        </Grid>
+
+        <!-- Backstage Overlay -->
+        <ui:BackstageView x:Name="Backstage"
+                          Grid.Row="0"
+                          Grid.RowSpan="4"
+                          Visibility="Collapsed"
+                          CloseBackstageRequested="OnBackstageClose"
+                          NewRequested="OnBackstageNew"
+                          OpenRequested="OnBackstageOpen"
+                          OpenRecentRequested="OnBackstageOpenRecent"
+                          SaveRequested="OnBackstageSave"
+                          SaveAsRequested="OnBackstageSaveAs"
+                          PrintRequested="OnBackstagePrint"
+                          ExportRequested="OnBackstageExport"
+                          PasswordProtectRequested="OnBackstagePassword"
+                          VersionHistoryRequested="OnBackstageHistory"/>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="#F3F3F3" BorderBrush="#E1E1E1" BorderThickness="0,1,0,0" Padding="12,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="StatsText" Text="1 ページ  |  0 文字" FontSize="11.5" Foreground="#374151" Margin="0,0,18,0"/>
+                    <TextBlock x:Name="StatusText" Text="準備完了" FontSize="11.5" Foreground="#6B7280"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="印刷" Click="OnViewPrintLayoutClick" Style="{StaticResource RibbonButtonStyle}" FontSize="10.5" Padding="6,2" ToolTip="印刷レイアウト"/>
+                    <Button Content="方眼紙" Click="OnQuickSquaredModeClick" Style="{StaticResource RibbonButtonStyle}" FontSize="10.5" Padding="6,2" ToolTip="方眼紙モード (5mm)"/>
+                    <Button Content="原稿用紙" Click="OnQuickGenkoModeClick" Style="{StaticResource RibbonButtonStyle}" FontSize="10.5" Padding="6,2" ToolTip="縦書き原稿用紙モード (400字)"/>
+                    <Button Content="Web" Click="OnViewWebLayoutClick" Style="{StaticResource RibbonButtonStyle}" FontSize="10.5" Padding="6,2" ToolTip="Web レイアウト"/>
+                    <Button Content="閲覧" Click="OnViewReadModeClick" Style="{StaticResource RibbonButtonStyle}" FontSize="10.5" Padding="6,2" ToolTip="閲覧モード"/>
+                    <Button Content="下書き" Click="OnViewDraftClick" Style="{StaticResource RibbonButtonStyle}" FontSize="10.5" Padding="6,2" ToolTip="下書き表示"/>
+                    <Border Width="1" Height="14" Background="#D1D5DB" Margin="8,0"/>
+                    <TextBlock Text="ズーム" FontSize="11" Foreground="#6B7280" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <Slider x:Name="ZoomSlider" Minimum="0.5" Maximum="2.0" Value="1.0" Width="110" VerticalAlignment="Center" ValueChanged="OnZoomChanged"/>
+                    <TextBlock x:Name="ZoomLabel" Text="100%" FontSize="11" Foreground="#374151" Width="38" TextAlignment="Right" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

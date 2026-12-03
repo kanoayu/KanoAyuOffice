@@ -1,0 +1,100 @@
+<Window x:Class="KanoAyuOffice.UI.Controls.FileAssociationDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ファイル関連付け設定"
+        Width="720" Height="560"
+        MinWidth="600" MinHeight="460"
+        WindowStartupLocation="CenterOwner"
+        Background="#F8FAFC">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="🔗 ファイル拡張子の関連付け設定 (ユーザー単位・管理者権限不要)" FontSize="17" FontWeight="Bold" Foreground="#0F172A"/>
+            <TextBlock Text="エクスプローラーで Office ファイルをダブルクリックした際に KanoAyuOffice で開けるよう、HKCU\Software\Classes へ登録します。"
+                       FontSize="12" Foreground="#475569" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Mode Selection -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="起動モードの選択" FontSize="12.5" FontWeight="Bold" Foreground="#1E293B" Margin="0,0,0,6"/>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="SuiteModeRadio" Content="統合スイート (KanoAyuOffice Suite のタブで開く)" IsChecked="True" Margin="0,0,22,0" FontSize="12" Checked="OnModeChanged"/>
+                    <RadioButton x:Name="StandaloneModeRadio" Content="単体アプリ (Word / Excel / PowerPoint 個別に開く)" FontSize="12" Checked="OnModeChanged"/>
+                </StackPanel>
+                <TextBlock x:Name="ExePreviewText" Text="実行先: KanoAyuOffice.App.exe" FontSize="11" Foreground="#64748B" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Extension Groups -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="10">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Word / 文書系" FontWeight="Bold" FontSize="13" Foreground="#185ABD" Margin="0,0,0,8"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="WordExtPanel"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="10">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Excel / 表計算系" FontWeight="Bold" FontSize="13" Foreground="#107C41" Margin="0,0,0,8"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="ExcelExtPanel"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="4" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Padding="10">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="PowerPoint / スライド系" FontWeight="Bold" FontSize="13" Foreground="#C43E1C" Margin="0,0,0,8"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="SlideExtPanel"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Quick Selection & Status -->
+        <Grid Grid.Row="3" Margin="0,10,0,10">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="すべて選択" Click="OnSelectAllClick" Padding="10,4" Margin="0,0,6,0" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand"/>
+                <Button Content="主要OOXMLのみ選択" Click="OnSelectOoxmlClick" Padding="10,4" Margin="0,0,6,0" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand"/>
+                <Button Content="選択解除" Click="OnClearChecksClick" Padding="10,4" Margin="0,0,12,0" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" Cursor="Hand"/>
+                <Button Content="Windows の既定のアプリ設定を開く" Click="OnOpenWinSettingsClick" Padding="10,4" Background="#EFF6FF" Foreground="#1D4ED8" BorderBrush="#93C5FD" BorderThickness="1" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Action Buttons -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="関連付けをすべて解除" Click="OnRemoveAllClick" Padding="12,7" Background="#FEF2F2" Foreground="#DC2626" BorderBrush="#FCA5A5" BorderThickness="1" Cursor="Hand"/>
+            <TextBlock x:Name="StatusText" Grid.Column="1" VerticalAlignment="Center" Margin="12,0" FontSize="11.5" Foreground="#0F766E" TextTrimming="CharacterEllipsis"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button Content="閉じる" Click="OnCloseClick" Width="84" Padding="0,7" Margin="0,0,8,0" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" IsCancel="True" Cursor="Hand"/>
+                <Button Content="関連付けを適用" Click="OnApplyClick" Padding="16,7" Background="#185ABD" Foreground="White" FontWeight="SemiBold" BorderThickness="0" IsDefault="True" Cursor="Hand"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

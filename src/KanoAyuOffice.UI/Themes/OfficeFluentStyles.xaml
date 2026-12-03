@@ -1,0 +1,245 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Office 2024 Fluent Design Tokens -->
+    <Color x:Key="OfficeSurfaceColor">#F3F3F3</Color>
+    <Color x:Key="OfficeCanvasBgColor">#E9EAED</Color>
+    <Color x:Key="OfficeCardBgColor">#FFFFFF</Color>
+    <Color x:Key="OfficeBorderColor">#E1E1E1</Color>
+    <Color x:Key="OfficeHoverColor">#EFEFEF</Color>
+    <Color x:Key="OfficePressedColor">#E0E0E0</Color>
+
+    <Color x:Key="WordAccentColor">#185ABD</Color>
+    <Color x:Key="ExcelAccentColor">#107C41</Color>
+    <Color x:Key="PowerPointAccentColor">#C43E1C</Color>
+    <Color x:Key="SuiteAccentColor">#1E293B</Color>
+
+    <SolidColorBrush x:Key="OfficeSurfaceBrush" Color="{StaticResource OfficeSurfaceColor}"/>
+    <SolidColorBrush x:Key="OfficeCanvasBgBrush" Color="{StaticResource OfficeCanvasBgColor}"/>
+    <SolidColorBrush x:Key="OfficeCardBgBrush" Color="{StaticResource OfficeCardBgColor}"/>
+    <SolidColorBrush x:Key="OfficeBorderBrush" Color="{StaticResource OfficeBorderColor}"/>
+    <SolidColorBrush x:Key="OfficeHoverBrush" Color="{StaticResource OfficeHoverColor}"/>
+    <SolidColorBrush x:Key="OfficePressedBrush" Color="{StaticResource OfficePressedColor}"/>
+    <SolidColorBrush x:Key="OfficeTextBrush" Color="#1F2937"/>
+    <SolidColorBrush x:Key="OfficeMutedTextBrush" Color="#6B7280"/>
+
+    <SolidColorBrush x:Key="WordAccentBrush" Color="{StaticResource WordAccentColor}"/>
+    <SolidColorBrush x:Key="ExcelAccentBrush" Color="{StaticResource ExcelAccentColor}"/>
+    <SolidColorBrush x:Key="PowerPointAccentBrush" Color="{StaticResource PowerPointAccentColor}"/>
+    <SolidColorBrush x:Key="SuiteAccentBrush" Color="{StaticResource SuiteAccentColor}"/>
+    <SolidColorBrush x:Key="RibbonAccentBrush" Color="{StaticResource WordAccentColor}"/>
+
+    <!-- Floating Rounded Ribbon Card (Office 2024 Signature) -->
+    <Style x:Key="RibbonCardBorderStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource OfficeCardBgBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource OfficeBorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Margin" Value="8,4,8,8"/>
+        <Setter Property="Padding" Value="10,6"/>
+    </Style>
+
+    <Style x:Key="RibbonGroupLabelStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Foreground" Value="{StaticResource OfficeMutedTextBrush}"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="0,2,0,0"/>
+    </Style>
+
+    <Style x:Key="RibbonVRuleStyle" TargetType="Border">
+        <Setter Property="Width" Value="1"/>
+        <Setter Property="Background" Value="#E5E7EB"/>
+        <Setter Property="Margin" Value="8,4"/>
+    </Style>
+
+    <!-- Ribbon TabControl -->
+    <Style x:Key="RibbonTabControlStyle" TargetType="TabControl">
+        <Setter Property="Background" Value="{StaticResource OfficeSurfaceBrush}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabControl">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TabPanel x:Name="HeaderPanel"
+                                  Grid.Row="0"
+                                  IsItemsHost="True"
+                                  Margin="8,2,8,0"/>
+                        <Border Grid.Row="1" Background="Transparent">
+                            <ContentPresenter x:Name="PART_SelectedContentHost"
+                                              ContentSource="SelectedContent"/>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Ribbon TabItem -->
+    <Style x:Key="RibbonTabItemStyle" TargetType="TabItem">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#374151"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="Padding" Value="13,6"/>
+        <Setter Property="Margin" Value="1,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Grid>
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter x:Name="ContentSite"
+                                              ContentSource="Header"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Center"/>
+                        </Border>
+                        <Border x:Name="Underline"
+                                Height="2.5"
+                                CornerRadius="1"
+                                VerticalAlignment="Bottom"
+                                Margin="10,0,10,1"
+                                Background="{DynamicResource RibbonAccentBrush}"
+                                Visibility="Collapsed"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#E8E8E8"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="Transparent"/>
+                            <Setter TargetName="Underline" Property="Visibility" Value="Visible"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Foreground" Value="#111827"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Ribbon Compact Button -->
+    <Style x:Key="RibbonButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="{StaticResource OfficeTextBrush}"/>
+        <Setter Property="Padding" Value="7,4"/>
+        <Setter Property="Margin" Value="1,0"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource OfficeHoverBrush}"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#DCDCDC"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource OfficePressedBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Ribbon ToggleButton -->
+    <Style x:Key="RibbonToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="{StaticResource OfficeTextBrush}"/>
+        <Setter Property="Padding" Value="7,4"/>
+        <Setter Property="Margin" Value="1,0"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="Transparent"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource OfficeHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#DCE7F5"/>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#93B4E0"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Accent Primary Button -->
+    <Style x:Key="RibbonAccentButtonStyle" TargetType="Button" BasedOn="{StaticResource RibbonButtonStyle}">
+        <Setter Property="Background" Value="{DynamicResource RibbonAccentBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="12,5"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="4"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.9"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.78"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="RibbonComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="#D1D5DB"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6,3"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Height" Value="26"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="OfficeSearchBoxStyle" TargetType="TextBox">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="#D1D5DB"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="FontSize" Value="12.5"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+</ResourceDictionary>
